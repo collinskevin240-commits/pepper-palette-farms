@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pepper Palette Farms</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      color: #2b2b2b;
+      line-height: 1.6;
+      background: #fffaf3;
+    }
+    header {
+      background: #c62828;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    header a {
+      display: inline-block;
+      background: #ffb300;
+      color: #2b2b2b;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .hero-img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+    }
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+    h2 {
+      color: #2e7d32;
+    }
+    input, select {
+      padding: 8px;
+      width: 100%;
+      max-width: 300px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #eee;
+    }
+    .colors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .card {
+      flex: 1 1 120px;
+      padding: 30px 10px;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      border-radius: 10px;
+    }
+    .red { background: #c62828; }
+    .yellow { background: #f9a825; color: #2b2b2b; }
+    .orange { background: #ef6c00; }
+    .green { background: #2e7d32; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pepper Palette Farms</h1>
+    <p>Fresh hot peppers and bell peppers in every color, delivered fresh.</p>
+    <a href="#order">Place an order</a>
+  </header>
+  <img src="peppers.jpg" alt="Fresh red, yellow and green bell peppers" class="hero-img">
+
+  <main>
+    <h2>What we grow</h2>
+
+    <h3>Bell peppers</h3>
+    <p>Red, yellow, orange and green. Sweet and crunchy, great for salads, grilling and stews.</p>
+
+    <h3>Hot peppers</h3>
+    <p>From mild to very hot, in red, green, yellow and orange.</p>
+
+    <h2>Our colors</h2>
+    <div class="colors">
+      <div class="card red">Red</div>
+      <div class="card yellow">Yellow</div>
+      <div class="card orange">Orange</div>
+      <div class="card green">Green</div>
+    </div>
+
+    <h2 id="order">Place your order</h2>
+    <form>
+      <label for="name">Your name</label><br>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email</label><br>
+      <input type="email" id="email" name="email" required>
+
+      <label for="pepper">Pepper type</label><br>
+      <select id="pepper" name="pepper">
+        <option value="3500">Red bell pepper</option>
+        <option value="3500">Yellow bell pepper</option>
+        <option value="3500">Orange bell pepper</option>
+        <option value="3500">Green bell pepper</option>
+        <option value="2000">Hot pepper</option>
+      </select><br><br>
+
+      <label for="qty">Quantity (kg)</label><br>
+      <input type="number" id="qty" name="qty" min="1" value="1"><br><br>
+
+      <p>Total: <strong id="total"></strong></p>
+
+      <button type="submit">Request order</button>      <p id="message" style="font-weight: bold; color: #2e7d32;"></p>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2026 Pepper Palette Farms</p>
+  </footer>
+
+  <script>
+    const currency = "₦";
+    const pepper = document.getElementById("pepper");
+    const qty = document.getElementById("qty");
+    const total = document.getElementById("total");
+
+    function updateTotal() {
+      const pricePerKg = Number(pepper.value);
+      const kilos = Number(qty.value);
+      total.textContent = currency + (pricePerKg * kilos).toFixed(2);
+    }
+
+    pepper.addEventListener("change", updateTotal);
+    qty.addEventListener("input", updateTotal);
+    updateTotal();
+    const form = document.querySelector("form");
+    const message = document.getElementById("message");
+    const nameInput = document.getElementById("name");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const pepperName = pepper.options[pepper.selectedIndex].text;
+      message.textContent =
+        "Thank you, " + nameInput.value + "! You ordered " +
+        qty.value + " kg of " + pepperName + ". Total: " + total.textContent;
+    });
+  </script>
+</body>
+</html>
