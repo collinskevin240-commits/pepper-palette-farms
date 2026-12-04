@@ -124,6 +124,7 @@
 
       <button type="submit">Request order</button>
       <p id="message" style="font-weight: bold; color: #2e7d32;"></p>
+      <a id="whatsappBtn" href="#" style="display:inline-block; background:#25d366; color:white; padding:12px 24px; border-radius:6px; text-decoration:none; font-weight:bold; margin-top:12px;">Send order on WhatsApp</a>
     </form>
   </main>
 
@@ -135,6 +136,7 @@
     const currency = "₦";
     const wholesaleLimit = 10;
     const wholesaleDiscount = 0.10;
+    const whatsappNumber = "2349151248676";
 
     const products = [
       { name: "Red bell pepper", price: 4000 },
@@ -184,6 +186,16 @@
       message.textContent = "Thank you, " + nameInput.value + "! You ordered " +
         qty.value + " kg of " + product.name + ". Total: " + total.textContent;
     });
-  </script>
+      const whatsappBtn = document.getElementById("whatsappBtn");
+
+    whatsappBtn.addEventListener("click", function () {
+      const product = products[pepper.value];
+      const text = "Hello, I would like to order:\n" +
+        qty.value + " kg of " + product.name + "\n" +
+        "Total: " + total.textContent + "\n" +
+        "Name: " + nameInput.value;
+      whatsappBtn.href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text);
+      whatsappBtn.target = "_blank";
+    });</script>
 </body>
 </html>
