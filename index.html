@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>kevin ex pepper Farms</title>
+  <title>Kevin Ex Pepper Farms</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -82,7 +82,7 @@
 </head>
 <body>
   <header>
-    <h1>kevin ex pepper farms</h1>
+    <h1>Kevin Ex Pepper Farms</h1>
     <p>Fresh hot peppers and bell peppers in every color, delivered fresh.</p>
     <a href="#order">Place an order</a>
   </header>
@@ -120,6 +120,7 @@
       <input type="number" id="qty" name="qty" min="1" value="1"><br><br>
 
       <p>Total: <strong id="total"></strong></p>
+      <p id="discountNote" style="color: #2e7d32; font-weight: bold;"></p>
 
       <button type="submit">Request order</button>
       <p id="message" style="font-weight: bold; color: #2e7d32;"></p>
@@ -127,14 +128,16 @@
   </main>
 
   <footer>
-    <p>© 2026 kevin ex pepper farms</p>
+    <p>© 2026 Kevin Ex Pepper Farms</p>
   </footer>
 
   <script>
     const currency = "₦";
+    const wholesaleLimit = 10;
+    const wholesaleDiscount = 0.10;
 
     const products = [
-      { name: "Red bell pepper", price:4000  },
+      { name: "Red bell pepper", price: 4000 },
       { name: "Yellow bell pepper", price: 3500 },
       { name: "Orange bell pepper", price: 3500 },
       { name: "Green bell pepper", price: 3000 },
@@ -145,6 +148,7 @@
     const pepper = document.getElementById("pepper");
     const qty = document.getElementById("qty");
     const total = document.getElementById("total");
+    const discountNote = document.getElementById("discountNote");
     const form = document.querySelector("form");
     const message = document.getElementById("message");
     const nameInput = document.getElementById("name");
@@ -159,7 +163,15 @@
     function updateTotal() {
       const product = products[pepper.value];
       const kilos = Number(qty.value);
-      total.textContent = currency + (product.price * kilos).toLocaleString();
+      let cost = product.price * kilos;
+      if (kilos > wholesaleLimit) {
+        cost = cost - cost * wholesaleDiscount;
+        discountNote.textContent = "Wholesale discount applied: " +
+          Math.round(wholesaleDiscount * 100) + "% off for orders above " + wholesaleLimit + " kg";
+      } else {
+        discountNote.textContent = "";
+      }
+      total.textContent = currency + cost.toLocaleString();
     }
 
     pepper.addEventListener("change", updateTotal);
